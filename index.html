@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Header Area -->
+    <header class="app-header">
+        <div class="logo-area">
+            <h1>Allied Software Engineers</h1>
+        </div>
+        <nav class="nav-links">
+            <button onclick="changePage('dash')">Dashboard</button>
+            <button onclick="changePage('reg')">Add Employee</button>
+            <button onclick="changePage('list')">View Directory</button>
+            <button onclick="changePage('about')">About Company</button>
+        </nav>
+    </header>
+
+    <!-- Page 1: Dashboard Section -->
+    <div id="dash" class="page">
+        <h3>Welcome Back, Admin</h3>
+        <p class="sub-text">Software Solutions that Work. Innovation that Inspires.</p>
+        
+        <div class="card-box">
+            <div class="box">
+                <h4>Total Employees</h4>
+                <p class="num">8</p>
+            </div>
+            <div class="box">
+                <h4>Total Departments</h4>
+                <p class="num">4</p>
+            </div>
+            <div class="box">
+                <h4>Active Projects</h4>
+                <p class="num">7</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Registration Form Section -->
+    <div id="reg" class="page hidden">
+        <h3>Employee Registration Form</h3>
+        <form id="myform" onsubmit="checkForm(event)">
+            <label>Employee ID:</label>
+            <input type="text" id="empid" placeholder="e.g. ASE-1234">
+
+            <label>Full Name:</label>
+            <input type="text" id="name">
+
+            <label>Email Address:</label>
+            <input type="text" id="email">
+
+            <label>Phone Number:</label>
+            <input type="text" id="phone" placeholder="Must be 11 digits">
+
+            <label>Department:</label>
+            <select id="dept">
+                <option value="">-- Select Department --</option>
+                <option value="Development">Development</option>
+                <option value="QA Testing">QA Testing</option>
+                <option value="HR">HR</option>
+                <option value="Design">Design</option>
+            </select>
+
+            <label>Designation:</label>
+            <input type="text" id="desig">
+
+            <label>Joining Date:</label>
+            <input type="date" id="jdate">
+
+            <label>Salary:</label>
+            <input type="number" id="salary">
+
+            <label>Gender:</label>
+            <div class="gender-block">
+                <input type="radio" name="gender" id="m" value="Male"> <label for="m">Male</label>
+                <input type="radio" name="gender" id="f" value="Female"> <label for="f">Female</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Save New Employee</button>
+        </form>
+    </div>
+
+    <!-- Page 3: Employee Directory View -->
+    <div id="list" class="page hidden">
+        <h3>Employee Directory</h3>
+        
+        <div class="search-bar">
+            <input type="text" id="searchBox" placeholder="Search employee by name..." oninput="showList()">
+            <select id="deptFilter" onchange="showList()">
+                <option value="all">All Departments</option>
+                <option value="Development">Development</option>
+                <option value="QA Testing">QA Testing</option>
+                <option value="HR">HR</option>
+                <option value="Design">Design</option>
+            </select>
+        </div>
+        
+        <div id="cardsGrid" class="card-box">
+            <!-- JavaScript targets this grid box -->
+        </div>
+    </div>
+
+    <!-- Page 4: About Company Section -->
+    <div id="about" class="page hidden">
+        <h3>About Allied Software Engineers</h3>
+        <div class="about-info">
+            <p><b>Our Mission:</b> To provide top class software solutions that work on modern infrastructure.</p>
+            <p><b>Our Vision:</b> Innovation that Inspires global engineering cultures.</p>
+            <p><b>Services:</b> Web Development, DevOps setups, and Quality Assurance.</p>
+            <p><b>Tech Stack:</b> HTML5, CSS3, JavaScript, Git, GitLab.</p>
+            <p><b>Internship Program:</b> We host standard training batches for local junior developers.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
